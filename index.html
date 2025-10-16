@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blitzangebot - Schnelle Digitale Lösungen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Grundlayout */
+    * { box-sizing: border-box; }
+    body { font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif; margin: 0; padding: 0; line-height: 1.6; color: #1a1a1a; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); scroll-behavior: smooth; overflow-x: hidden; }
+    
+    /* Navigation */
+    nav { position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.08); z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    
+    .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; max-width: 1200px; margin: 0 auto; }
+    
+    /* Logo */
+    .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #0f172a; font-size: 1.2rem; }
+    .logo-icon { font-size: 1.5rem; }
+    .logo-text { font-family: 'Poppins', sans-serif; }
+    
+    /* Desktop Navigation */
+    .nav-menu { display: flex; margin: 0; list-style: none; }
+    .nav-menu li { margin: 0 0.8rem; }
+    .nav-menu li a { font-family: 'Nunito', sans-serif; text-decoration: none; color: #0f172a; font-weight: 400; transition: all 0.3s ease; position: relative; padding: 0.5rem 0; }
+    .nav-menu li a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #06b6d4, #3b82f6); transition: width 0.3s ease; }
+    .nav-menu li a:hover { color: #06b6d4; }
+    .nav-menu li a:hover::after { width: 100%; }
+    
+    /* Burger Menu */
+    .burger-menu { display: none; flex-direction: column; cursor: pointer; padding: 0.5rem; }
+    .burger-line { width: 25px; height: 3px; background: #0f172a; margin: 3px 0; transition: all 0.3s ease; border-radius: 2px; }
+    
+    /* Burger Menu Animation */
+    .burger-menu.active .burger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger-menu.active .burger-line:nth-child(2) { opacity: 0; }
+    .burger-menu.active .burger-line:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+
+    /* Header */
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); color: white; padding: 4rem 1rem; text-align: center; position: relative; overflow: hidden; }
+    header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, rgba(6, 182, 212, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%); }
+    header h1 { font-family: 'Poppins', sans-serif; font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; animation: fadeInDown 1s ease forwards; letter-spacing: -0.02em; position: relative; z-index: 1; color: #ffffff; }
+    header p { font-family: 'Nunito', sans-serif; font-size: 1.3rem; font-weight: 300; animation: fadeInUp 1s ease forwards; opacity: 0.9; position: relative; z-index: 1; color: #e2e8f0; }
+    
+    /* Hero CTA */
+    .hero-cta { margin-top: 2.5rem; position: relative; z-index: 1; }
+    .cta-button { 
+      display: inline-block; 
+      padding: 1rem 2.5rem; 
+      background: linear-gradient(135deg, #06b6d4, #3b82f6); 
+      color: white; 
+      text-decoration: none; 
+      border-radius: 50px; 
+      font-weight: 600; 
+      font-size: 1.1rem; 
+      transition: all 0.3s ease; 
+      box-shadow: 0 8px 30px rgba(6, 182, 212, 0.4);
+      border: 2px solid transparent;
+    }
+    .cta-button:hover { 
+      transform: translateY(-3px); 
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.6);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .hero-subtext { 
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem; 
+      margin-top: 1rem; 
+      opacity: 0.85; 
+      font-weight: 300; 
+      color: #cbd5e1;
+    }
+
+    /* Sections */
+    section { padding: 3rem 2rem; max-width: 1000px; margin: 0 auto 3rem; opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 16px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); border: 1px solid rgba(255, 255, 255, 0.2); }
+    section.in-view { opacity: 1; transform: translateY(0); }
+    section:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    
+    /* Bilder */
+    .section-image { width: 100%; max-width: 400px; height: 250px; object-fit: cover; border-radius: 12px; margin: 1rem auto; display: block; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    
+    /* Preis-Highlight */
+    .price-highlight { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: white; padding: 1.5rem; border-radius: 12px; text-align: center; margin: 2rem 0; box-shadow: 0 8px 25px rgba(6, 182, 212, 0.3); }
+    .price-highlight h3 { font-size: 2rem; margin: 0 0 0.5rem 0; font-weight: 700; }
+    .price-highlight p { margin: 0; font-size: 1.1rem; opacity: 0.9; }
+
+    h2 { font-family: 'Poppins', sans-serif; color: #0f172a; font-size: 2.2rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; font-weight: 700; }
+    p { font-family: 'Nunito', sans-serif; font-size: 1.1rem; line-height: 1.8; color: #475569; font-weight: 300; }
+
+    /* Kontaktformular */
+    form { display: flex; flex-direction: column; max-width: 500px; margin: auto; }
+    input, textarea { 
+      margin-bottom: 1.5rem; 
+      padding: 1rem 1.2rem; 
+      font-size: 1rem; 
+      border: 2px solid #e2e8f0; 
+      border-radius: 12px; 
+      transition: all 0.3s ease; 
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      background: rgba(255, 255, 255, 0.8);
+    }
+    input:hover, textarea:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+    input:focus, textarea:focus { border-color: #06b6d4; outline: none; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1); }
+    button { padding: 0.8rem 2rem; font-size: 1rem; background: linear-gradient(135deg, #06b6d4, #3b82f6); color: white; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; font-weight: 600; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); }
+    button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4); }
+
+    /* Footer */
+    footer { background: #f4f4f4; text-align: center; padding: 1.5rem; margin-top: 2rem; border-top: 1px solid #ddd; }
+
+    /* Icons */
+    .icon { font-size: 1.5rem; }
+
+    /* Animation Keyframes */
+    @keyframes fadeInDown { 
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp { 
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes slideIn {
+      0% { opacity: 0; transform: translateX(-30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Hover-Effekte für Icons */
+    .icon {
+      font-size: 1.8rem;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    section:hover .icon {
+      animation: pulse 2s infinite;
+    }
+    
+    /* Contact Buttons */
+    a[href^="tel"], a[href^="https://wa.me"] {
+      transition: transform 0.3s ease !important;
+    }
+    a[href^="tel"]:hover, a[href^="https://wa.me"]:hover {
+      transform: translateY(-2px) !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .nav-container { padding: 1rem; }
+      .nav-menu { 
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 100vw;
+        height: calc(100vh - 70px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 2rem;
+        transition: right 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        box-sizing: border-box;
+      }
+      .nav-menu.active { right: 0; }
+      .nav-menu li { margin: 1.5rem 0; }
+      .nav-menu li a { font-size: 1.2rem; }
+      .burger-menu { display: flex; }
+      
+      header { padding: 3rem 1rem; }
+      header h1 { font-size: 2.8rem; }
+      header p { font-size: 1.1rem; }
+      .cta-button { padding: 0.9rem 2rem; font-size: 1rem; }
+      .hero-cta { margin-top: 2rem; }
+      section { padding: 2rem 1.5rem; margin: 0 1rem 2rem; }
+      h2 { font-size: 1.8rem; }
+    }
+    
+    @media (max-width: 480px) {
+      .nav-container { padding: 0.8rem; }
+      .logo { font-size: 1rem; }
+      .logo-icon { font-size: 1.3rem; }
+      
+      header { padding: 2.5rem 1rem; }
+      header h1 { font-size: 2.2rem; }
+      header p { font-size: 1rem; }
+      .cta-button { padding: 0.8rem 1.8rem; font-size: 0.95rem; }
+      .hero-subtext { font-size: 0.85rem; }
+      section { padding: 1.5rem 1rem; margin: 0 0.5rem 1.5rem; }
+      h2 { font-size: 1.5rem; flex-direction: column; text-align: center; }
+      button { width: 100%; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Blitzangebot</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <li><a href="#about">Für wen</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#workflow">Ablauf</a></li>
+        <li><a href="#examples">Beispiele</a></li>
+        <li><a href="#premium">Extras</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+      
+      <div class="burger-menu" id="burger-menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Dein Firmenname</h1>
+    <p>Ihre professionelle Website in nur 24 Stunden – für 590€ komplett fertig!</p>
+    <div class="hero-cta">
+      <a href="#contact" class="cta-button">Jetzt Website bestellen</a>
+      <p class="hero-subtext">Diese Seite zeigt das Standard-Template • Ihre Inhalte machen es einzigartig</p>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2><span class="icon">🏢</span> Für lokale Unternehmen</h2>
+    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Lokales Unternehmen" class="section-image">
+    <p><strong>Sie sind Handwerker, Gastronom oder Dienstleister?</strong> Dann wissen Sie: Eine professionelle Website ist heute unverzichtbar. Doch Agenturen kosten oft 3000€+ und WordPress ist zu kompliziert. Ich mache es anders: <strong>Schnell, günstig, persönlich.</strong></p>
+  </section>
+
+  <section id="services">
+    <h2><span class="icon">💼</span> Was Sie bekommen</h2>
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Website Entwicklung" class="section-image">
+    
+    <div style="background: #f1f5f9; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border-left: 4px solid #06b6d4;">
+      <p><strong>🎨 Template-basierte Website</strong><br>
+      Diese Seite zeigt das <em>Standard-Design</em>. Ihre Website bekommt die <strong>gleiche moderne Struktur</strong>, aber mit:</p>
+      <div style="text-align: left; margin: 0.5rem 0;">
+        <p>✏️ Ihren eigenen Texten & Farben</p>
+        <p>📸 Ihren eigenen Fotos & Logo</p>
+        <p>📍 Ihren Kontaktdaten & Adresse</p>
+        <p>🎯 Angepasst an Ihre Branche</p>
+      </div>
+    </div>
+
+    <p><strong>Alles inklusive für 590€:</strong></p>
+    <div style="text-align: left; max-width: 600px; margin: 1rem auto;">
+      <p>✅ Modernes Template-Design (wie diese Seite)</p>
+      <p>✅ Ihre Inhalte professionell eingebaut</p>
+      <p>✅ Kontaktformular & Google Maps</p>
+      <p>✅ SSL-Zertifikat & Hosting-Setup</p>
+      <p>✅ Mobile-Optimierung</p>
+      <p>✅ Fertig in 24 Stunden!</p>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <h2><span class="icon">⚡</span> So einfach geht's</h2>
+    <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=800&q=80" alt="Einfacher Prozess" class="section-image">
+    <p><strong>1.</strong> Sie schicken mir Ihre Infos (Name, Adresse, was Sie machen)<br>
+    <strong>2.</strong> Ich erstelle Ihre Website in 24h<br>
+    <strong>3.</strong> Sie schauen drüber, ich passe an<br>
+    <strong>4.</strong> Fertig! Ihre Website ist online</p>
+    <p><em>Kein Stress, keine komplizierte Technik, keine versteckten Kosten.</em></p>
+  </section>
+
+  <section id="examples">
+    <h2><span class="icon">🌟</span> Perfekt für diese Branchen</h2>
+    <img src="https://images.unsplash.com/photo-1521790797524-b2497295b8a0?w=800&q=80" alt="Verschiedene Branchen" class="section-image">
+    <p><strong>Schon über 50+ lokale Unternehmen vertrauen mir:</strong></p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0;">
+      <div style="text-align: center; padding: 1rem;">🔧 <strong>Handwerker</strong><br>Elektrikern, Klempner, Maler</div>
+      <div style="text-align: center; padding: 1rem;">🍕 <strong>Gastronomie</strong><br>Restaurants, Cafés, Imbiss</div>
+      <div style="text-align: center; padding: 1rem;">💼 <strong>Dienstleister</strong><br>Anwälte, Ärzte, Berater</div>
+      <div style="text-align: center; padding: 1rem;">🏪 <strong>Einzelhandel</strong><br>Shops, Boutiquen, Märkte</div>
+    </div>
+  </section>
+
+  <section id="premium">
+    <h2><span class="icon">🚀</span> Brauchen Sie mehr?</h2>
+    
+    <!-- Hosting & Betreuung -->
+    <div style="background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff; padding: 2rem; border-radius: 16px; text-align: center; margin-bottom: 2rem;">
+      <h3 style="color: #ffffff; margin: 0 0 1rem 0; font-size: 1.5rem;">🏡 Hosting & laufende Betreuung</h3>
+      <p style="color: #ffffff; font-weight: 500; margin: 0 0 1rem 0;"><strong>Nur 20€ pro Monat</strong></p>
+      <p style="color: #e0f2fe; font-weight: 400; margin: 0 0 1.5rem 0;">
+        ✅ Domain-Registration & -Verwaltung<br>
+        ✅ Professionelles Hosting<br>
+        ✅ Website-Betreuung & Updates<br>
+        ✅ Technischer Support
+      </p>
+      <p style="font-size: 0.9rem; color: #b3e5fc; margin: 0;">Entspannt zurücklehnen – ich kümmere mich um alles!</p>
+    </div>
+
+    <!-- Größere Projekte -->
+    <div style="background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; padding: 2rem; border-radius: 16px; text-align: center;">
+      <p style="color: #ffffff; font-weight: 500;"><strong>Online-Shop? Custom-Design? Komplexe Funktionen?</strong></p>
+      <p style="color: #e2e8f0; font-weight: 400;">Für größere Projekte besuchen Sie unsere Haupt-Website:</p>
+      <a href="https://sandrazet.github.io/s-zet-web/" target="_blank" style="display: inline-block; background: rgba(255,255,255,0.15); color: #ffffff; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; margin-top: 1rem; border: 2px solid rgba(255,255,255,0.4); transition: all 0.3s ease;">
+        🌐 S-Zet-Web besuchen
+      </a>
+      <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 1rem;">Individuelle Entwicklung • E-Commerce • Spezial-Lösungen</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><span class="icon">✉️</span> Website jetzt bestellen</h2>
+    <p><strong>Schreiben Sie mir auf WhatsApp – ich antworte sofort!</strong></p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; margin: 2rem 0; flex-wrap: wrap;">
+      <a href="https://wa.me/491234567890" style="background: #25d366; color: white; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: transform 0.3s ease;">
+        💬 WhatsApp schreiben
+      </a>
+    </div>
+    
+    <p><em>Oder füllen Sie das Formular aus:</em></p>
+    <form action="#" method="post">
+      <input type="text" name="company" placeholder="Ihr Firmenname" required>
+      <input type="text" name="branch" placeholder="Ihre Branche (z.B. Elektriker, Restaurant)" required>
+      <input type="email" name="email" placeholder="Ihre E-Mail" required>
+      <input type="tel" name="phone" placeholder="Ihre Telefonnummer" required>
+      <textarea name="message" placeholder="Was für eine Website brauchen Sie? Haben Sie schon Texte/Bilder?" rows="4" required></textarea>
+      <button type="submit">Anfrage abschicken</button>
+    </form>
+  </section>
+
+  <footer>
+    <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; flex-wrap: wrap;">
+      <a href="#impressum" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Impressum</a>
+      <a href="#datenschutz" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Datenschutz</a>
+      <a href="#barrierefreiheit" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">Barrierefreiheit</a>
+    </div>
+    <p style="font-size: 0.85rem; color: #64748b;">&copy; 2025 Blitzangebot</p>
+  </footer>
+
+  <!-- Rechtliche Seiten (normalerweise ausgeblendet) -->
+  <section id="impressum" style="display: none;">
+    <h2>Impressum</h2>
+    <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+    <p>
+      [Ihr Name]<br>
+      [Ihre Straße und Hausnummer]<br>
+      [PLZ Ort]<br>
+      Deutschland
+    </p>
+    <p>
+      <strong>Kontakt:</strong><br>
+      Telefon: [Ihre Telefonnummer]<br>
+      E-Mail: [Ihre E-Mail]
+    </p>
+    <p>
+      <strong>Umsatzsteuer-ID:</strong><br>
+      Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz: [Ihre USt-IdNr.]
+    </p>
+    <p>
+      <strong>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:</strong><br>
+      [Ihr Name]<br>
+      [Ihre Adresse]
+    </p>
+  </section>
+
+  <section id="datenschutz" style="display: none;">
+    <h2>Datenschutzerklärung</h2>
+    
+    <h3>1. Datenschutz auf einen Blick</h3>
+    <p><strong>Allgemeine Hinweise:</strong> Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen.</p>
+    
+    <h3>2. Datenerfassung auf dieser Website</h3>
+    <p><strong>Kontaktformular:</strong> Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.</p>
+    
+    <h3>3. Hosting</h3>
+    <p>Wir hosten die Inhalte unserer Website bei folgendem Anbieter: [Hosting-Anbieter]. Die Server befinden sich in Deutschland.</p>
+    
+    <h3>4. Ihre Rechte</h3>
+    <p>Sie haben jederzeit das Recht unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen.</p>
+    
+    <p><strong>Kontakt Datenschutz:</strong><br>
+    E-Mail: [Ihre E-Mail]<br>
+    Telefon: [Ihre Telefonnummer]</p>
+  </section>
+
+  <section id="barrierefreiheit" style="display: none;">
+    <h2>Erklärung zur Barrierefreiheit</h2>
+    
+    <p>Diese Erklärung zur Barrierefreiheit gilt für die Website [Ihre Domain].</p>
+    
+    <h3>Stand der Vereinbarkeit mit den Anforderungen</h3>
+    <p>Diese Website ist teilweise mit der Barrierefreien-Informationstechnik-Verordnung (BITV 2.0) vereinbar.</p>
+    
+    <h3>Nicht barrierefreie Inhalte</h3>
+    <p>Die nachstehend aufgeführten Inhalte sind aus folgenden Gründen nicht barrierefrei:</p>
+    <ul>
+      <li>Einige Bilder haben noch keine ausreichenden Alternativtexte</li>
+      <li>Nicht alle interaktiven Elemente sind vollständig per Tastatur bedienbar</li>
+    </ul>
+    
+    <h3>Barrieren melden</h3>
+    <p>Haben Sie Probleme beim Zugang zu Inhalten dieser Website? Dann können Sie sich gerne bei uns melden:</p>
+    <p>
+      E-Mail: [Ihre E-Mail]<br>
+      Telefon: [Ihre Telefonnummer]
+    </p>
+    
+    <h3>Schlichtungsverfahren</h3>
+    <p>Bei nicht zufriedenstellenden Antworten aus oben genannter Kontaktmöglichkeit können Sie bei der Schlichtungsstelle nach dem Behindertengleichstellungsgesetz einen Antrag auf Einleitung eines Schlichtungsverfahrens stellen.</p>
+  </section>
+
+  <script>
+    // Animation beim Scrollen
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+    
+    // Burger Menu Toggle
+    const burgerMenu = document.getElementById('burger-menu');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    burgerMenu.addEventListener('click', () => {
+      burgerMenu.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    
+    // Menü schließen wenn auf Link geklickt wird
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        burgerMenu.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+    
+    // Rechtliche Seiten Toggle
+    document.querySelectorAll('footer a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+        
+        // Alle anderen rechtlichen Seiten ausblenden
+        document.querySelectorAll('#impressum, #datenschutz, #barrierefreiheit').forEach(section => {
+          section.style.display = 'none';
+        });
+        
+        // Hauptseiten ausblenden
+        document.querySelectorAll('header, section:not(#impressum):not(#datenschutz):not(#barrierefreiheit)').forEach(section => {
+          section.style.display = 'none';
+        });
+        
+        // Zielsektion anzeigen
+        if (targetSection) {
+          targetSection.style.display = 'block';
+          targetSection.style.padding = '3rem 2rem';
+          targetSection.style.maxWidth = '800px';
+          targetSection.style.margin = '0 auto';
+          window.scrollTo(0, 0);
+        }
+      });
+    });
+    
+    // Zurück zur Hauptseite (bei Klick auf Logo)
+    document.querySelector('.logo').addEventListener('click', () => {
+      // Rechtliche Seiten ausblenden
+      document.querySelectorAll('#impressum, #datenschutz, #barrierefreiheit').forEach(section => {
+        section.style.display = 'none';
+      });
+      
+      // Hauptseiten wieder anzeigen
+      document.querySelectorAll('header, section:not(#impressum):not(#datenschutz):not(#barrierefreiheit)').forEach(section => {
+        section.style.display = 'block';
+      });
+      
+      window.scrollTo(0, 0);
+    });
+  </script>
+
+</body>
+</html>
